@@ -1,0 +1,33 @@
+.table-wrapper {
+  margin-bottom: 24px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.data-table tr:hover {
+  background: rgba(170, 59, 255, 0.05);
+}
+
+@media (max-width: 640px) {
+  .data-table th,
+  .data-table td {
+    padding: 6px 10px;
+  }
+}
