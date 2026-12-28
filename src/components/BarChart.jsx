@@ -1,29 +1,25 @@
-import React from 'react'
 import './BarChart.css'
 
-const DATA = [
-  { product: 'Produto A', sales: 120 },
-  { product: 'Produto B', sales: 95 },
-  { product: 'Produto C', sales: 143 },
-  { product: 'Produto D', sales: 78 },
-  { product: 'Produto E', sales: 112 },
-]
-
-const MAX = Math.max(...DATA.map((d) => d.sales))
 const CHART_HEIGHT = 180
-const BAR_WIDTH = 36
-const GAP = 48
+const BAR_WIDTH = 40
 
-function BarChart() {
+function BarChart({ data = [] }) {
+  if (!data.length) {
+    return <p className="loading">Sem dados para exibir.</p>
+  }
+
+  const max = Math.max(...data.map((d) => d.vendas ?? 0), 1)
+
   return (
     <div className="bar-chart">
-      <svg viewBox="0 0 400 220" role="img" aria-label="Vendas por produto">
-        {DATA.map((item, i) => {
-          const barHeight = (item.sales / MAX) * CHART_HEIGHT
-          const x = 30 + i * GAP + i * BAR_WIDTH
+      <svg viewBox="0 0 440 220" role="img" aria-label="Vendas por produto">
+        {data.map((item, i) => {
+          const vendas = item.vendas ?? 0
+          const barHeight = (vendas / max) * CHART_HEIGHT
+          const x = 40 + i * 78
           const y = CHART_HEIGHT - barHeight + 10
           return (
-            <g key={item.product} className="bar-group">
+            <g key={item.produto} className="bar-group">
               <rect
                 x={x}
                 y={y}
@@ -39,21 +35,27 @@ function BarChart() {
                 fontSize="11"
                 fill="var(--text-h)"
               >
-                {item.sales}
+                {vendas}
               </text>
               <text
                 x={x + BAR_WIDTH / 2}
                 y={CHART_HEIGHT + 28}
                 textAnchor="middle"
-                fontSize="11"
+                fontSize="10"
                 fill="var(--text)"
               >
-                {item.product}
+                {item.produto}
               </text>
             </g>
           )
         })}
-        <line x1="30" y1={CHART_HEIGHT + 10} x2="370" y2={CHART_HEIGHT + 10} stroke="var(--border)" />
+        <line
+          x1="30"
+          y1={CHART_HEIGHT + 10}
+          x2="410"
+          y2={CHART_HEIGHT + 10}
+          stroke="var(--border)"
+        />
       </svg>
     </div>
   )

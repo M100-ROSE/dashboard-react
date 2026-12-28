@@ -1,15 +1,12 @@
-import React from 'react'
+import { topProdutos, formatarMoeda } from '../utils/dashboard.js'
 
-const DATA = [
-  { product: 'Produto A', sales: 120 },
-  { product: 'Produto B', sales: 95 },
-  { product: 'Produto C', sales: 143 },
-  { product: 'Produto D', sales: 78 },
-  { product: 'Produto E', sales: 112 },
-]
+function ProdutoTable({ data = [] }) {
+  const top = topProdutos(data, 5)
 
-function ProdutoTable() {
-  const sorted = [...DATA].sort((a, b) => b.sales - a.sales)
+  if (!top.length) {
+    return <p>Sem produtos para exibir.</p>
+  }
+
   return (
     <div className="table-wrapper">
       <table className="data-table">
@@ -17,13 +14,15 @@ function ProdutoTable() {
           <tr>
             <th>Produto</th>
             <th>Vendas</th>
+            <th>Receita</th>
           </tr>
         </thead>
         <tbody>
-          {sorted.map((item, idx) => (
-            <tr key={idx} style={{ borderBottom: '1px solid var(--border)' }}>
-              <td>{item.product}</td>
-              <td>${item.sales}</td>
+          {top.map((item) => (
+            <tr key={item.produto} style={{ borderBottom: '1px solid var(--border)' }}>
+              <td>{item.produto}</td>
+              <td>{item.vendas}</td>
+              <td>{formatarMoeda(item.receita)}</td>
             </tr>
           ))}
         </tbody>

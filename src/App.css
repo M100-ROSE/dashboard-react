@@ -1,3 +1,47 @@
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  text-align: left;
+}
+
+.dashboard h1 {
+  margin-top: 0;
+}
+
+.kpis {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.chart-panel,
+.table-panel {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.chart-panel h2,
+.table-panel h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+@media (max-width: 800px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
