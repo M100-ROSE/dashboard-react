@@ -1,0 +1,14 @@
+{
+  "kpis": {
+    "totalVendas": 548,
+    "receitaTotal": 87450.5,
+    "ticketMedio": 159.58
+  },
+  "produtos": [
+    { "produto": "Produto A", "vendas": 120, "receita": 18000 },
+    { "produto": "Produto B", "vendas": 95, "receita": 14250 },
+    { "produto": "Produto C", "vendas": 143, "receita": 21450 },
+    { "produto": "Produto D", "vendas": 78, "receita": 11700 },
+    { "produto": "Produto E", "vendas": 112, "receita": 16800 }
+  ]
+}
